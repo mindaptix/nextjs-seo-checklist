@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next.js SEO Checklist (2026): 12 Technical Fixes That Actually Matter</title>
+<meta name="description" content="A practical technical SEO checklist for Next.js App Router sites: metadata, canonical URLs, sitemaps, structured data, Core Web Vitals and AI search readiness.">
+<link rel="canonical" href="https://mindaptix.github.io/nextjs-seo-checklist/">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.65;color:#1d1d1f}
+h1{font-size:2rem;line-height:1.25}h2{margin-top:2rem;font-size:1.3rem}code{background:#f2f2f5;padding:2px 5px;border-radius:4px;font-size:.92em}
+a{color:#0b5fff}footer{margin-top:3rem;padding-top:1rem;border-top:1px solid #ddd;font-size:.9rem;color:#555}
+</style>
+</head>
+<body>
+<h1>Next.js SEO Checklist (2026): 12 Technical Fixes That Actually Matter</h1>
+<p>Next.js gives you server rendering, fast routing and a built-in Metadata API, but none of that guarantees rankings. Most SEO problems we see on Next.js sites are small configuration gaps. Work through this list once per project and again before every major release.</p>
+
+<h2>1. Use the Metadata API on every route</h2>
+<p>In the App Router, export <code>metadata</code> or <code>generateMetadata()</code> from each <code>page.tsx</code>. Every indexable page needs a unique title (around 50 to 60 characters) and a description that reads like an answer, not a keyword list.</p>
+
+<h2>2. Set a canonical URL</h2>
+<p>Add <code>alternates: { canonical: '/your-path' }</code> and set <code>metadataBase</code> in the root layout. This stops duplicate versions (trailing slash, query strings, preview domains) from competing with each other.</p>
+
+<h2>3. Generate sitemap.xml and robots.txt from code</h2>
+<p>Create <code>app/sitemap.ts</code> and <code>app/robots.ts</code> so new pages are added automatically. Make sure staging and preview deployments return <code>noindex</code>.</p>
+
+<h2>4. Render important content on the server</h2>
+<p>Keep headings, body copy and internal links in Server Components. Content that only appears after a client-side fetch may be indexed late, or not at all, by some crawlers.</p>
+
+<h2>5. Add structured data with JSON-LD</h2>
+<p>Output <code>Organization</code>, <code>BreadcrumbList</code>, <code>Article</code>, <code>FAQPage</code> or <code>Service</code> schema in a <code>&lt;script type="application/ld+json"&gt;</code> tag. Validate it with Google's Rich Results Test.</p>
+
+<h2>6. Optimise images with next/image</h2>
+<p>Always pass <code>width</code>, <code>height</code> and a descriptive <code>alt</code>. Mark the hero image with <code>priority</code> to improve Largest Contentful Paint.</p>
+
+<h2>7. Load fonts with next/font</h2>
+<p>Self-hosted fonts through <code>next/font</code> remove layout shift and an extra network request, which helps Cumulative Layout Shift.</p>
+
+<h2>8. Watch your JavaScript bundle</h2>
+<p>Use dynamic imports for heavy widgets (chat, maps, sliders) and audit third-party scripts with <code>next/script</code> and <code>strategy="lazyOnload"</code>. Interaction to Next Paint suffers most from script bloat.</p>
+
+<h2>9. Return real 404 and 301 responses</h2>
+<p>Use <code>notFound()</code> for missing content and define permanent redirects in <code>next.config.js</code> when you change URLs. Soft 404s waste crawl budget.</p>
+
+<h2>10. Build a clear internal linking structure</h2>
+<p>Link from service pages to related case studies and blog posts, and back again. Use descriptive anchor text instead of "click here".</p>
+
+<h2>11. Prepare for AI search and answer engines</h2>
+<p>AI assistants quote pages that answer questions directly. Start key sections with a one or two sentence answer, keep facts (prices, locations, services) consistent across your site, and publish an <code>llms.txt</code> file if it suits your content.</p>
+
+<h2>12. Monitor after launch</h2>
+<p>Connect Google Search Console and Bing Webmaster Tools, submit the sitemap, and review the Page indexing and Core Web Vitals reports monthly.</p>
+
+<h2>Need a second pair of eyes?</h2>
+<p>This checklist comes from real Next.js builds and audits. If you'd rather have a team handle it, <a href="https://mindaptix.com/website-development/">Mindaptix builds SEO-ready Next.js websites</a> and offers <a href="https://mindaptix.com/search-engine-optimization/">technical SEO services</a> for existing sites.</p>
+
+<footer>Published by the <a href="https://mindaptix.com/">Mindaptix</a> engineering team. Suggestions welcome via GitHub issues on this repository.</footer>
+</body>
+</html>
